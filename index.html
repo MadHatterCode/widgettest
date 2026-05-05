@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Daily Signal — How Smart Cities Are Quietly Rewiring Public Transit</title>
+<meta name="description" content="A look at how mid-sized cities around the world are using sensor networks and open data to overhaul their public transport systems.">
+<meta property="og:title" content="How Smart Cities Are Quietly Rewiring Public Transit">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://picsum.photos/1200/630?random=1">
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-alt: #f6f4ef;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #b8232e;
+    --rule: #e3e0d8;
+    --serif: Georgia, "Times New Roman", Times, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--sans);
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ===== Top bar ===== */
+  .topbar {
+    background: #111;
+    color: #ddd;
+    font-size: 12px;
+    padding: 6px 0;
+  }
+  .topbar .wrap { display: flex; justify-content: space-between; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+  .topbar a { color: #ddd; margin-left: 14px; }
+
+  /* ===== Masthead ===== */
+  .masthead {
+    border-bottom: 1px solid var(--rule);
+    padding: 20px 0 16px;
+    text-align: center;
+  }
+  .masthead .brand {
+    font-family: var(--serif);
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin: 0;
+  }
+  .masthead .tagline {
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 4px;
+  }
+
+  /* ===== Nav ===== */
+  nav.primary {
+    border-bottom: 2px solid #111;
+    background: #fff;
+  }
+  nav.primary ul {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0 20px;
+    max-width: 1200px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    justify-content: center;
+  }
+  nav.primary li a {
+    display: block;
+    padding: 12px 0;
+    color: #111;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* ===== Leaderboard ad slot ===== */
+  .ad-slot {
+    background: var(--bg-alt);
+    border: 1px dashed #c9c4b8;
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    text-align: center;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 1200px;
+  }
+  .ad-slot .label { display: block; margin-bottom: 4px; }
+  .ad-slot .size { color: #999; font-size: 10px; }
+
+  /* ===== Layout ===== */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 40px;
+  }
+  @media (max-width: 860px) {
+    .container { grid-template-columns: 1fr; }
+    aside.sidebar { order: 2; }
+  }
+
+  /* ===== Article ===== */
+  article.post { padding: 30px 0; }
+  .breadcrumbs { color: var(--muted); font-size: 12px; margin-bottom: 14px; }
+  .breadcrumbs a { color: var(--muted); }
+  .post h1 {
+    font-family: var(--serif);
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.15;
+    margin: 0 0 14px;
+    font-weight: 700;
+  }
+  .post .deck {
+    font-family: var(--serif);
+    font-size: 20px;
+    color: #444;
+    line-height: 1.45;
+    margin: 0 0 24px;
+    font-style: italic;
+  }
+  .byline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 12px 0;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+  .byline .avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #b8232e, #6b1219);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .byline strong { color: var(--text); }
+  .share {
+    margin-left: auto;
+    display: flex; gap: 10px;
+  }
+  .share button {
+    background: none;
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+    width: 32px; height: 32px;
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .share button:hover { background: var(--bg-alt); }
+
+  .hero {
+    margin: 0 0 8px;
+  }
+  .hero img {
+    width: 100%; height: auto; display: block;
+    border-radius: 2px;
+  }
+  .hero figcaption {
+    font-size: 12px; color: var(--muted);
+    padding: 8px 2px 0;
+    font-style: italic;
+  }
+
+  .post .body p {
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.7;
+    margin: 0 0 22px;
+  }
+  .post .body p:first-of-type::first-letter {
+    font-size: 56px;
+    float: left;
+    line-height: 0.9;
+    padding: 4px 8px 0 0;
+    font-weight: 700;
+  }
+  .post .body h2 {
+    font-family: var(--serif);
+    font-size: 26px;
+    margin: 36px 0 14px;
+  }
+  .post .body blockquote {
+    border-left: 4px solid var(--accent);
+    margin: 28px 0;
+    padding: 4px 0 4px 20px;
+    font-family: var(--serif);
+    font-size: 22px;
+    font-style: italic;
+    color: #333;
+  }
+
+  /* In-article ad slots */
+  .ad-inline {
+    background: var(--bg-alt);
+    border: 1px dashed #c9c4b8;
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    text-align: center;
+    padding: 30px 20px;
+    margin: 30px 0;
+  }
+  .ad-inline .label { display: block; margin-bottom: 4px; }
+  .ad-inline .size { color: #999; font-size: 10px; }
+
+  /* Tags */
+  .tags { margin: 30px 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags a {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: var(--bg-alt);
+    color: #444;
+    padding: 6px 12px;
+    border-radius: 2px;
+  }
+  .tags a:hover { background: #ebe7dd; text-decoration: none; }
+
+  /* ===== Sidebar ===== */
+  aside.sidebar { padding: 30px 0; }
+  .sidebar h3 {
+    font-family: var(--serif);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 2px solid #111;
+    padding-bottom: 8px;
+    margin: 0 0 16px;
+  }
+  .sidebar .item {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .sidebar .item img { width: 80px; height: 60px; object-fit: cover; flex-shrink: 0; }
+  .sidebar .item a {
+    color: var(--text);
+    font-family: var(--serif);
+    font-size: 15px;
+    line-height: 1.3;
+    font-weight: 600;
+  }
+  .sidebar .item .meta { color: var(--muted); font-size: 11px; margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
+
+  .sidebar .ad-sidebar {
+    background: var(--bg-alt);
+    border: 1px dashed #c9c4b8;
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    text-align: center;
+    padding: 60px 20px;
+    margin: 30px 0;
+  }
+
+  /* ===== Recommended / "You may like" — typical MGID widget zone ===== */
+  .recommended {
+    border-top: 3px solid #111;
+    padding: 30px 20px;
+    max-width: 1200px;
+    margin: 30px auto 0;
+  }
+  .recommended h3 {
+    font-family: var(--serif);
+    font-size: 22px;
+    margin: 0 0 16px;
+  }
+  .recommended .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .recommended .card { }
+  .recommended .card img { width: 100%; height: 140px; object-fit: cover; }
+  .recommended .card a {
+    display: block;
+    color: var(--text);
+    font-family: var(--serif);
+    font-weight: 600;
+    line-height: 1.3;
+    margin-top: 8px;
+  }
+  .recommended .card .meta { color: var(--muted); font-size: 11px; margin-top: 4px; }
+
+  /* ===== Footer ===== */
+  footer.site {
+    background: #111;
+    color: #aaa;
+    margin-top: 40px;
+    padding: 30px 20px;
+    text-align: center;
+    font-size: 13px;
+  }
+  footer.site a { color: #ddd; margin: 0 10px; }
+</style>
+    <script src="https://jsc.mgid.com/site/780133.js" async></script>
+</head>
+<body>
+
+<!-- ============================================== -->
+<!-- TOP BAR                                         -->
+<!-- ============================================== -->
+<div class="topbar">
+  <div class="wrap">
+    <span>Tuesday, May 5, 2026</span>
+    <span>
+      <a href="#">Subscribe</a>
+      <a href="#">Sign in</a>
+    </span>
+  </div>
+</div>
+
+<!-- ============================================== -->
+<!-- MASTHEAD                                        -->
+<!-- ============================================== -->
+<header class="masthead">
+  <h1 class="brand">The Daily Signal</h1>
+  <div class="tagline">Independent reporting since 2014</div>
+</header>
+
+<!-- ============================================== -->
+<!-- PRIMARY NAV                                     -->
+<!-- ============================================== -->
+<nav class="primary">
+  <ul>
+    <li><a href="#">World</a></li>
+    <li><a href="#">Business</a></li>
+    <li><a href="#">Tech</a></li>
+    <li><a href="#">Science</a></li>
+    <li><a href="#">Culture</a></li>
+    <li><a href="#">Opinion</a></li>
+    <li><a href="#">Lifestyle</a></li>
+  </ul>
+</nav>
+
+<!-- ============================================== -->
+<!-- AD SLOT: TOP LEADERBOARD (728x90 / responsive)  -->
+<!-- Drop your ad tag / MGID widget code here        -->
+<!-- ============================================== -->
+<div class="ad-slot" id="ad-top-leaderboard">
+  <span class="label">Advertisement</span>
+  <span class="size">Leaderboard slot — replace this block with ad tag</span>
+</div>
+
+<!-- ============================================== -->
+<!-- MAIN CONTAINER                                  -->
+<!-- ============================================== -->
+<div class="container">
+
+  <!-- ARTICLE -->
+  <article class="post">
+
+    <div class="breadcrumbs">
+      <a href="#">Home</a> &rsaquo; <a href="#">Tech</a> &rsaquo; Smart Cities
+    </div>
+
+    <h1>How smart cities are quietly rewiring public transit</h1>
+    <p class="deck">Mid-sized cities from Tallinn to Curitiba are using sensor networks and open data to redesign bus routes in real time — and the results are starting to look transformative.</p>
+
+    <div class="byline">
+      <div class="avatar">EM</div>
+      <div>
+        By <strong>Elena Marquez</strong><br>
+        <span>Published May 4, 2026 &middot; 8 min read</span>
+      </div>
+      <div class="share">
+        <button title="Share on X">𝕏</button>
+        <button title="Share on Facebook">f</button>
+        <button title="Copy link">⧉</button>
+      </div>
+    </div>
+
+    <figure class="hero">
+      <img src="https://picsum.photos/1200/675?random=10" alt="A modern bus stop with digital displays at dusk">
+      <figcaption>A redesigned bus stop in Tallinn integrates real-time arrival data and passenger counts. Photo: City of Tallinn.</figcaption>
+    </figure>
+
+    <div class="body">
+      <p>For decades, public transit planning has been an exercise in educated guesswork — surveys, ride counts, and decennial census data shaping decisions that would, in turn, shape neighborhoods for a generation. That model is finally starting to crack. In a growing number of mid-sized cities, planners now have access to something closer to a live nervous system for their transit networks: continuous streams of data from buses, stops, ticketing systems, and even pedestrian sensors at major intersections.</p>
+
+      <p>The shift is less about flashy autonomous vehicles than about a quieter kind of infrastructure — the kind you only notice when it suddenly starts working better. Cities that have embraced this approach report meaningful improvements in on-time performance, passenger satisfaction, and operational cost, often within a single budget cycle.</p>
+
+      <h2>From static schedules to living networks</h2>
+
+      <p>The traditional bus schedule is a fiction. Most riders know this intuitively. A printed timetable promises a 7:42 arrival; reality delivers something closer to a probability cloud somewhere between 7:38 and 7:55, with occasional outliers that can stretch to half an hour. The new generation of transit systems treats the schedule as a starting hypothesis, not a contract — one that is continuously updated against live conditions.</p>
+
+      <blockquote>"We stopped asking 'is the bus on time?' and started asking 'is the rider getting where they need to go?' Those are very different questions."</blockquote>
+
+      <p>That reframing, articulated by a senior planner in one Baltic capital, is at the heart of the shift. Once the question changes, the data you collect changes too. Cities are now tracking dwell times at individual stops, transfer success rates between routes, and the share of trips that end with the rider walking more than five minutes from their drop-off point.</p>
+
+      <!-- ============================================== -->
+      <!-- AD SLOT: IN-ARTICLE 1 (300x250 / native)        -->
+      <!-- Common MGID widget placement                    -->
+      <!-- ============================================== -->
+      <div class="ad-inline" id="ad-inline-1">
+        <span class="label">Advertisement</span>
+        <span class="size">In-article slot — replace with widget code</span>
+      </div>
+
+      <h2>The open data dividend</h2>
+
+      <p>What makes this generation of transit innovation different from past tech-driven attempts isn't the hardware — most of the underlying sensors and counters have existed for years. It's the willingness of city governments to publish the raw feeds. Once a transit agency exposes its real-time data via a standardized API, an ecosystem tends to form around it: independent app developers, university researchers, community advocates, and sometimes competing private operators all begin building on top of the same substrate.</p>
+
+      <p>That ecosystem effect produces tools the agency itself would never have built. A small team of volunteers in one Latin American city, working from openly published GPS traces, identified three intersections where buses consistently lost between 90 and 180 seconds per trip. Their analysis, shared back with the transit authority, led to signal-priority changes that recovered an estimated 4,200 person-hours per weekday across the system.</p>
+
+      <h2>What's holding the rest back</h2>
+
+      <p>For all the success stories, the model isn't spreading as quickly as its advocates would like. The reasons are familiar to anyone who has watched a public-sector technology project unfold: procurement cycles measured in years rather than months, vendor contracts that lock data behind proprietary formats, and political incentives that reward visible capital projects over invisible operational improvements.</p>
+
+      <!-- ============================================== -->
+      <!-- AD SLOT: IN-ARTICLE 2                           -->
+      <!-- ============================================== -->
+      <div class="ad-inline" id="ad-inline-2">
+        <span class="label">Advertisement</span>
+        <span class="size">In-article slot — replace with widget code</span>
+      </div>
+
+      <p>There is also a subtler obstacle: the cities that most need better transit are often the ones least equipped to take advantage of open data. Building an internal team capable of acting on continuous data streams requires recruiting and retaining people whose skills command much higher salaries in the private sector. Several cities have addressed this through partnerships with local universities, but the model is fragile and dependent on individual relationships.</p>
+
+      <h2>What riders actually notice</h2>
+
+      <p>For all the discussion of sensors, APIs, and analytics, the changes that show up in riders' lives are usually mundane. A bus that arrives within a two-minute window 95 percent of the time. A transfer that doesn't require a sprint. A stop announcement that names the actual next stop rather than a fictional one three streets back. These small reliability gains compound. When a transit system stops being something you have to plan around — when it becomes something you can simply use — ridership patterns shift in ways the original planning models would not have predicted.</p>
+
+      <p>The cities that have made the leap describe it less as a technology project than as a cultural one. The data infrastructure is the easy part. The harder work is rewiring the institution around it.</p>
+    </div>
+
+    <div class="tags">
+      <a href="#">Smart Cities</a>
+      <a href="#">Public Transit</a>
+      <a href="#">Open Data</a>
+      <a href="#">Urban Planning</a>
+      <a href="#">Infrastructure</a>
+    </div>
+
+  </article>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <h3>Most Read</h3>
+    <div class="item">
+      <img src="https://picsum.photos/160/120?random=21" alt="">
+      <div>
+        <a href="#">The quiet rise of regional language podcasts</a>
+        <div class="meta">Culture</div>
+      </div>
+    </div>
+    <div class="item">
+      <img src="https://picsum.photos/160/120?random=22" alt="">
+      <div>
+        <a href="#">Why cargo bikes are remaking last-mile delivery</a>
+        <div class="meta">Business</div>
+      </div>
+    </div>
+    <div class="item">
+      <img src="https://picsum.photos/160/120?random=23" alt="">
+      <div>
+        <a href="#">A new map of urban heat islands in 50 cities</a>
+        <div class="meta">Science</div>
+      </div>
+    </div>
+    <div class="item">
+      <img src="https://picsum.photos/160/120?random=24" alt="">
+      <div>
+        <a href="#">Behind the boom in mid-sized convention centers</a>
+        <div class="meta">Business</div>
+      </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- AD SLOT: SIDEBAR (300x250 or 300x600)           -->
+    <!-- ============================================== -->
+    <div class="ad-sidebar" id="ad-sidebar-1">
+      <div>Advertisement</div>
+      <div style="font-size:10px; margin-top:6px;">Sidebar slot</div>
+    </div>
+
+    <h3>Newsletter</h3>
+    <p style="font-size:14px; color:#444;">Get our weekly briefing on cities, infrastructure, and the future of public space.</p>
+    <input type="email" placeholder="Email address" style="width:100%; padding:10px; border:1px solid var(--rule); font-size:14px;">
+    <button style="width:100%; padding:10px; margin-top:8px; background:#111; color:white; border:0; font-weight:600; cursor:pointer;">Subscribe</button>
+
+  </aside>
+</div>
+
+<!-- ============================================== -->
+<!-- RECOMMENDED / "YOU MAY ALSO LIKE"               -->
+<!-- This is the typical MGID native widget zone     -->
+<!-- ============================================== -->
+<section class="recommended">
+  <h3>You may also like</h3>
+
+  <!-- ============================================== -->
+  <!-- AD SLOT: NATIVE RECOMMENDATION WIDGET           -->
+  <!-- Paste your MGID widget tag here                 -->
+  <!-- ============================================== -->
+  <div id="ad-native-widget" style="background:var(--bg-alt); border:1px dashed #c9c4b8; padding:30px; text-align:center; color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:1.5px;">
+      <div data-type="_mgwidget" data-widget-id="2006161"></div>
+      <script>(function(w,q){w[q]=w[q]||[];w[q].push(["_mgc.load"])})(window,"_mgq");</script>
+  </div>
+
+  <!-- Editorial recommendations as fallback / coexisting content -->
+  <div class="grid" style="margin-top:20px;">
+    <div class="card">
+      <img src="https://picsum.photos/300/200?random=31" alt="">
+      <a href="#">The case for slowing down delivery times</a>
+      <div class="meta">Business · 6 min read</div>
+    </div>
+    <div class="card">
+      <img src="https://picsum.photos/300/200?random=32" alt="">
+      <a href="#">A new generation of city budget tools, explained</a>
+      <div class="meta">Tech · 9 min read</div>
+    </div>
+    <div class="card">
+      <img src="https://picsum.photos/300/200?random=33" alt="">
+      <a href="#">Why some bike lanes get used and others don't</a>
+      <div class="meta">Science · 7 min read</div>
+    </div>
+    <div class="card">
+      <img src="https://picsum.photos/300/200?random=34" alt="">
+      <a href="#">Inside the slow death of the suburban office park</a>
+      <div class="meta">Business · 11 min read</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================== -->
+<!-- FOOTER                                          -->
+<!-- ============================================== -->
+<footer class="site">
+  <div>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+    <a href="#">Advertise</a>
+  </div>
+  <div style="margin-top:14px; color:#666;">
+    © 2026 The Daily Signal. All rights reserved.
+  </div>
+</footer>
+
+</body>
+</html>
